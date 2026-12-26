@@ -31,14 +31,14 @@ perspective to Australia's National Electricity Market (NEM):
 
 ```mermaid
 flowchart LR
-    A[AEMO aggregated<br/>price & demand CSVs] -->|download, idempotent| B[(Bronze<br/>raw files by region/year/month)]
-    B -->|PySpark: type, dedup, flag| C[(Silver<br/>nem_intervals)]
-    C -->|aggregate| D[(Gold<br/>daily_region_summary)]
-    C --> E[SQL analytics<br/>sql/]
-    C --> F[dbt models + tests<br/>dbt/]
-    D --> G[Power BI<br/>docs/powerbi.md]
-    H[Airflow DAG<br/>daily] -.orchestrates.-> A
-    H -.quality gate.-> C
+    A["AEMO price and demand CSVs"] -->|"download"| B[("Bronze raw files")]
+    B -->|"PySpark clean and dedup"| C[("Silver intervals")]
+    C -->|"aggregate"| D[("Gold daily summary")]
+    C --> E["SQL analytics"]
+    C --> F["dbt models and tests"]
+    D --> G["Power BI"]
+    H["Airflow daily DAG"] -.->|"orchestrates"| A
+    H -.->|"quality gate"| C
 ```
 
 | Layer | Grain | Contents |
