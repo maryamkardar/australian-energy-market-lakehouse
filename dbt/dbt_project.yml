@@ -1,0 +1,16 @@
+name: australian_energy_market_lakehouse
+version: "0.1.0"
+config-version: 2
+
+profile: australian_energy_market_lakehouse
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  australian_energy_market_lakehouse:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

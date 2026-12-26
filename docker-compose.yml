@@ -1,0 +1,35 @@
+# Local development stack.
+#   docker compose up app        -> offline sample pipeline
+#   docker compose up airflow    -> Airflow standalone with the DAG
+# Copy .env.example to .env first if you want to override settings.
+# No secrets are required: AEMO data is public and Airflow here is a
+# local-only demo (do not expose it to a network).
+
+services:
+  app:
+    build: .
+    environment:
+      AEMO_BASE_URL: ${AEMO_BASE_URL:-https://www.aemo.com.au/aemo/data/nem/priceanddemand}
+      NEM_SPIKE_THRESHOLD: ${NEM_SPIKE_THRESHOLD:-300}
+    volumes:
+      - ./data:/app/data
+    command: ["run-sample"]
+
+  airflow:
+    image: apache/airflow:2.9.3-python3.12
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      PYTHONPATH: /opt/airflow/project/src
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - .:/opt/airflow/project
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "airflow db migrate &&
+               airflow users create --username admin --password admin
+                 --firstname Admin --lastname User --role Admin
+                 --email admin@example.com || true;
+               airflow standalone"

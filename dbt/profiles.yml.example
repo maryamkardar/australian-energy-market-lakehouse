@@ -1,0 +1,10 @@
+# Copy to ~/.dbt/profiles.yml (or set DBT_PROFILES_DIR) and adjust the path.
+# Local development uses DuckDB over the silver CSV export; in production
+# the same models run against the lakehouse warehouse (e.g. Databricks SQL).
+australian_energy_market_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/lakehouse.duckdb
+      threads: 4

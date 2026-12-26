@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_nem_intervals
+    description: >
+      Silver-layer NEM settlement intervals: one row per region per
+      settlement interval, deduplicated on (region, settlement_date)
+      keeping AEMO's latest revised values. Timestamps are NEM time
+      (fixed UTC+10, no daylight saving).
+    columns:
+      - name: interval_key
+        description: Surrogate key, region + settlement timestamp.
+        tests:
+          - unique
+          - not_null
+      - name: region
+        description: NEM region identifier.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["NSW1", "QLD1", "SA1", "TAS1", "VIC1"]
+      - name: settlement_date
+        tests:
+          - not_null
+      - name: total_demand_mw
+        description: Regional operational demand (MW). Never negative.
+        tests:
+          - not_null
+      - name: rrp_aud_per_mwh
+        description: >
+          Regional reference price ($/MWh). Negative values are valid
+          market outcomes and must not be filtered out.
+        tests:
+          - not_null

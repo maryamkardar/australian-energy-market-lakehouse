@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: daily_region_summary
+    description: >
+      Gold daily aggregate per NEM region, consumed by Power BI.
+      One row per (region, settlement_day).
+    columns:
+      - name: region
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["NSW1", "QLD1", "SA1", "TAS1", "VIC1"]
+      - name: settlement_day
+        tests:
+          - not_null
+      - name: demand_weighted_rrp
+        description: Demand-weighted average price ($/MWh) for the day.
+        tests:
+          - not_null
+      - name: interval_count
+        description: >
+          Settlement intervals in the day (288 at 5-minute settlement;
+          48 in the bundled 30-minute sample data).
+        tests:
+          - not_null

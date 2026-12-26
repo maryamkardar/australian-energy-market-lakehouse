@@ -1,0 +1,5 @@
+# Core pipeline (sample mode, ingestion, quality checks) uses only the
+# Python standard library. Install the extras you need:
+#   pip install -e ".[spark]"   # PySpark + Delta Lake (requires Java 17)
+#   pip install -e ".[dbt]"     # dbt with DuckDB
+#   pip install -e ".[dev]"     # pytest + ruff
